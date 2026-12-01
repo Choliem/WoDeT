@@ -2,6 +2,7 @@ package choliem.paba.wodet
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -30,6 +31,24 @@ class MainActivity : AppCompatActivity() {
         binding.btnKategori.setOnClickListener {
             startActivity(Intent(this, KategoriActivity::class.java))
         }
+        binding.btnPemasukan.setOnClickListener {
+            bukaDaftar(Jenis.INCOME)
+        }
+        binding.btnPengeluaran.setOnClickListener {
+            bukaDaftar(Jenis.EXPENSE)
+        }
+        binding.btnTransaksi.setOnClickListener {
+            bukaDaftar(Jenis.SEMUA)
+        }
+        binding.btnLaporan.setOnClickListener {
+            Toast.makeText(this, "Belum dibuat (langkah berikutnya)", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun bukaDaftar(jenis: String) {
+        val intent = Intent(this, TransaksiListActivity::class.java)
+        intent.putExtra("jenis", jenis)
+        startActivity(intent)
     }
 
     override fun onResume() {
