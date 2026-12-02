@@ -12,5 +12,5 @@ Aplikasi buat nyatet keuangan pribadi.
 - [x] Expense - Mencatat, mengubah, dan menghapus pengeluaran (2 Des, ~06:00 WIB)
 - [x] Transaksi - Daftar transaksi, ubah dan hapus, pencarian, filter, sorting (2 Des, ~06:00 WIB)
 - [x] Saldo - Menampilkan saldo saat ini di Dashboard (2 Des, ~06:00 WIB)
-- [ ] Laporan - Pemasukan dan pengeluaran dalam bulan tertentu
+- [~] Laporan - Pemasukan dan pengeluaran dalam bulan tertentu (layout sudah dibuat, logika & navigasi final menyusul)
 - [x] Simpan data ke Shared Preferences (25 Nov)
