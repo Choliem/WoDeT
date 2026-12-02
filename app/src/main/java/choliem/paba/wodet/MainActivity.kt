@@ -41,7 +41,7 @@ class MainActivity : AppCompatActivity() {
             bukaDaftar(Jenis.SEMUA)
         }
         binding.btnLaporan.setOnClickListener {
-            Toast.makeText(this, "Belum dibuat (langkah berikutnya)", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, LaporanActivity::class.java))
         }
     }
 
