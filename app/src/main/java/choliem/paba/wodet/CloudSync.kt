@@ -3,7 +3,7 @@ package choliem.paba.wodet
 import android.content.Context
 import android.util.Log
 import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.DocumentSnapshot
@@ -12,7 +12,7 @@ import com.google.firebase.firestore.firestore
 object CloudSync {
     private const val TAG = "Firebase"
 
-    fun uid(): String? = Firebase.auth.currentUser?.uid
+    fun uid(): String? = FirebaseAuth.getInstance().currentUser?.uid
 
     fun refUser(uid: String): DocumentReference =
         Firebase.firestore.collection("users").document(uid)
