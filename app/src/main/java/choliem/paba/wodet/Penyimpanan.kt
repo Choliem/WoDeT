@@ -47,4 +47,21 @@ class Penyimpanan(context: Context) {
             putString("spTransaksi", gson.toJson(data))
         }
     }
+
+    fun tandaiSynced(id: Long) {
+        val semua = ambilTransaksi()
+        semua.find { it.id == id }?.synced = true
+        simpanTransaksi(semua)
+    }
+
+    fun jumlahBelumSync(): Int {
+        return ambilTransaksi().count { !it.synced }
+    }
+
+    fun hapusSemua() {
+        sp.edit {
+            remove("spKategori")
+            remove("spTransaksi")
+        }
+    }
 }

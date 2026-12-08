@@ -15,7 +15,8 @@ data class Transaksi(
     var kategori: String,
     var jumlah: Long,
     var tanggal: String,
-    var catatan: String
+    var catatan: String,
+    var synced: Boolean = false
 )
 
 object Jenis {
