@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "684581200232",
+    "project_id": "wodet-284f9",
+    "storage_bucket": "wodet-284f9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:684581200232:android:d710017e8a40cd65b9b6dd",
+        "android_client_info": {
+          "package_name": "choliem.paba.wodet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGWOVHtLdAbM0SHuCymTPUQknvPhNQBvc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
