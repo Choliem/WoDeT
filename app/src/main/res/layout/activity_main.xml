@@ -13,6 +13,30 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHalo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Halo"
+                android:textColor="#757575" />
+
+            <Button
+                android:id="@+id/btnLogout"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Logout"
+                android:textColor="#C62828" />
+        </LinearLayout>
+
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -111,6 +135,25 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="Bulan ini: -" />
+
+        <TextView
+            android:id="@+id/tvStatusSync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Semua data tersinkron" />
+
+        <Button
+            android:id="@+id/btnSyncSemua"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sync Semua Data" />
+
+        <Button
+            android:id="@+id/btnDataCloud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Data di Cloud (Filter)" />
 
         <Button
             android:id="@+id/btnPemasukan"
