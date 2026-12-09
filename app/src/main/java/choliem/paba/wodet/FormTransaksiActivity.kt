@@ -106,15 +106,19 @@ class FormTransaksiActivity : AppCompatActivity() {
         val catatan = binding.etCatatan.text.toString().trim()
 
         val semua = penyimpanan.ambilTransaksi()
+        val transaksi: Transaksi
         if (idEdit == -1L) {
-            semua.add(Transaksi(System.currentTimeMillis(), jenis, kategori, jumlah, tanggal, catatan))
+            transaksi = Transaksi(System.currentTimeMillis(), jenis, kategori, jumlah, tanggal, catatan)
+            semua.add(transaksi)
         } else {
+            transaksi = Transaksi(idEdit, jenis, kategori, jumlah, tanggal, catatan)
             val index = semua.indexOfFirst { it.id == idEdit }
             if (index >= 0) {
-                semua[index] = Transaksi(idEdit, jenis, kategori, jumlah, tanggal, catatan)
+                semua[index] = transaksi
             }
         }
         penyimpanan.simpanTransaksi(semua)
+        CloudSync.uploadTransaksi(this, transaksi)
 
         Toast.makeText(this, "Transaksi tersimpan", Toast.LENGTH_SHORT).show()
         finish()

@@ -105,8 +105,10 @@ class KategoriActivity : AppCompatActivity() {
                 }
 
                 if (lama == null) {
-                    _arKategori.add(Kategori(System.currentTimeMillis(), nama, jenis))
+                    val kategoriBaru = Kategori(System.currentTimeMillis(), nama, jenis)
+                    _arKategori.add(kategoriBaru)
                     adapterKategori.notifyItemInserted(_arKategori.size - 1)
+                    CloudSync.simpanKategori(kategoriBaru)
                 } else {
                     val semuaTransaksi = penyimpanan.ambilTransaksi()
                     val dipakai = semuaTransaksi.any { it.kategori == lama.nama && it.jenis == lama.jenis }
@@ -118,14 +120,21 @@ class KategoriActivity : AppCompatActivity() {
                         ).show()
                         return@setPositiveButton
                     }
+                    val berubah = ArrayList<Transaksi>()
                     for (t in semuaTransaksi) {
-                        if (t.kategori == lama.nama && t.jenis == lama.jenis) t.kategori = nama
+                        if (t.kategori == lama.nama && t.jenis == lama.jenis) {
+                            t.kategori = nama
+                            t.synced = false
+                            berubah.add(t)
+                        }
                     }
                     penyimpanan.simpanTransaksi(semuaTransaksi)
+                    for (t in berubah) CloudSync.uploadTransaksi(this, t)
 
                     lama.nama = nama
                     lama.jenis = jenis
                     adapterKategori.notifyItemChanged(pos)
+                    CloudSync.simpanKategori(lama)
                 }
                 penyimpanan.simpanKategori(_arKategori)
                 Toast.makeText(this, "Kategori tersimpan", Toast.LENGTH_SHORT).show()
@@ -156,6 +165,7 @@ class KategoriActivity : AppCompatActivity() {
                 adapterKategori.notifyItemRemoved(pos)
                 adapterKategori.notifyItemRangeChanged(pos, _arKategori.size - pos)
                 penyimpanan.simpanKategori(_arKategori)
+                CloudSync.hapusKategori(item.id)
                 Toast.makeText(this, "${item.nama} dihapus", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Batal", null)

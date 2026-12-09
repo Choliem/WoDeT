@@ -2,6 +2,7 @@ package choliem.paba.wodet
 
 import android.annotation.SuppressLint
 import android.graphics.Color
+import android.view.View
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -15,6 +16,7 @@ class TransaksiAdapter(private val listTransaksi: ArrayList<Transaksi>) :
     interface OnAksiCallback {
         fun onEdit(data: Transaksi)
         fun onHapus(data: Transaksi)
+        fun onSync(data: Transaksi)
     }
 
     fun setOnAksiCallback(onAksiCallback: OnAksiCallback) {
@@ -56,6 +58,20 @@ class TransaksiAdapter(private val listTransaksi: ArrayList<Transaksi>) :
 
         holder.binding.btnEditTransaksi.setOnClickListener {
             if (::onAksiCallback.isInitialized) onAksiCallback.onEdit(transaksi)
+        }
+
+        if (transaksi.synced) {
+            holder.binding.tvStatusSync.text = "Tersinkron"
+            holder.binding.tvStatusSync.setTextColor(Color.parseColor("#2E7D32"))
+            holder.binding.btnSyncTransaksi.visibility = View.GONE
+        } else {
+            holder.binding.tvStatusSync.text = "Belum sync"
+            holder.binding.tvStatusSync.setTextColor(Color.parseColor("#EF6C00"))
+            holder.binding.btnSyncTransaksi.visibility = View.VISIBLE
+        }
+
+        holder.binding.btnSyncTransaksi.setOnClickListener {
+            if (::onAksiCallback.isInitialized) onAksiCallback.onSync(transaksi)
         }
 
         holder.binding.btnHapusTransaksi.setOnClickListener {

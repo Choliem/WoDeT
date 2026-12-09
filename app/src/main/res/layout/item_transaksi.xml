@@ -41,7 +41,21 @@
             android:layout_height="wrap_content"
             android:text="-"
             android:textColor="#757575" />
+
+        <TextView
+            android:id="@+id/tvStatusSync"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Belum sync"
+            android:textSize="12sp" />
     </LinearLayout>
+
+    <Button
+        android:id="@+id/btnSyncTransaksi"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sync" />
 
     <Button
         android:id="@+id/btnEditTransaksi"

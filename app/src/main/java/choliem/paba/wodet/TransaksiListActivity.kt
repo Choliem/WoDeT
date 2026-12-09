@@ -104,6 +104,14 @@ class TransaksiListActivity : AppCompatActivity() {
             override fun onHapus(data: Transaksi) {
                 hapusTransaksi(data)
             }
+
+            override fun onSync(data: Transaksi) {
+                CloudSync.uploadTransaksi(this@TransaksiListActivity, data) { berhasil ->
+                    muatData()
+                    val info = if (berhasil) "Tersinkron ke cloud" else "Sync gagal, cek internet / login"
+                    Toast.makeText(this@TransaksiListActivity, info, Toast.LENGTH_SHORT).show()
+                }
+            }
         })
         binding.rvTransaksi.adapter = adapterTransaksi
     }
@@ -157,6 +165,7 @@ class TransaksiListActivity : AppCompatActivity() {
                 val semua = penyimpanan.ambilTransaksi()
                 semua.removeAll { it.id == data.id }
                 penyimpanan.simpanTransaksi(semua)
+                CloudSync.hapusTransaksi(data.id)
                 muatData()
                 Toast.makeText(this, "Transaksi dihapus", Toast.LENGTH_SHORT).show()
             }
